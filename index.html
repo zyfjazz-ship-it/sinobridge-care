@@ -29,6 +29,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
     .serif { font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif; }
     .container { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
@@ -109,7 +110,7 @@
       padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.14);
       font-size: 13px; color: #B8C7D9;
     }
-    .trust-strip span::before { content: "✓ "; color: var(--gold-light); font-weight: 700; }
+    .trust-strip > span::before { content: "✓ "; color: var(--gold-light); font-weight: 700; }
 
     .hero-card {
       background: rgba(255,255,255,0.06);
@@ -164,6 +165,7 @@
       border: 1px solid var(--line); padding: 10px 12px; text-align: left;
     }
     .report-table th { background: var(--ivory); color: var(--navy); font-weight: 700; }
+    .cell-label { display: none; }
 
     /* Contact Box */
     .contact-band {
@@ -188,7 +190,63 @@
     @media (max-width: 900px) {
       .hero-grid, .grid-2, .grid-3, .grid-5, .contact-band { grid-template-columns: 1fr; }
       .nav-links a { display: none; }
-      .hero h1 { font-size: 34px; }
+      .nav-inner { height: 64px; gap: 8px; }
+      .brand-name { font-size: 14.5px; }
+      .brand-sub { font-size: 9.5px; }
+      .hero h1 { font-size: 28px; }
+      .sec-title { font-size: 24px; }
+      .container { padding: 0 16px; }
+      .hero { padding: 48px 0 44px; }
+      section.block { padding: 44px 0; }
+      .card { padding: 18px; overflow: hidden; }
+      .contact-band { padding: 26px 20px; }
+      .report-mock { padding: 18px 16px; }
+      .report-top { flex-direction: column; align-items: flex-start; gap: 10px; }
+
+      /* Mobile Card Layout for Triage Table (zero squished columns) */
+      .report-table, .report-table tbody, .report-table tr, .report-table td {
+        display: block; width: 100%;
+      }
+      .report-table thead { display: none; }
+      .report-table tr {
+        background: var(--ivory);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin-bottom: 14px;
+      }
+      .report-table td {
+        border: none;
+        border-bottom: 1px dashed #E2DDD2;
+        padding: 9px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 14px;
+        text-align: right;
+        font-size: 14px;
+      }
+      .report-table td:first-child {
+        background: var(--navy);
+        color: #FFFFFF;
+        margin: -14px -16px 8px;
+        padding: 10px 16px;
+        border-radius: 9px 9px 0 0;
+        border-bottom: none;
+        display: block;
+        text-align: left;
+        font-size: 15px;
+      }
+      .report-table td:last-child { border-bottom: none; padding-bottom: 2px; }
+      .cell-label {
+        display: inline-block;
+        color: var(--muted);
+        font-size: 12.5px;
+        font-weight: 600;
+        text-align: left;
+        flex-shrink: 0;
+      }
+      .cell-val { text-align: right; color: var(--ink); font-weight: 500; }
     }
     @media print {
       .nav { position: static; }
@@ -435,17 +493,17 @@
           <tbody>
             <tr>
               <td><strong><span class="zh">方案 A（首选）</span><span class="en">Option A (Primary)</span></strong></td>
-              <td><span class="zh">北京顶级骨科三甲国际医疗部 (IMC)</span><span class="en">Top Beijing Grade-A Orthopedic IMC</span></td>
-              <td><span class="zh">12–14 天</span><span class="en">12–14 Days</span></td>
-              <td>RMB 75,000 – 95,000</td>
-              <td><span class="zh">按标准套餐（首诊费可抵扣）</span><span class="en">Standard Package (Triage Credited)</span></td>
+              <td><span class="cell-label"><span class="zh">拟对接机构</span><span class="en">Hospital Tier</span></span><span class="cell-val"><span class="zh">北京顶级骨科三甲国际医疗部 (IMC)</span><span class="en">Top Beijing Grade-A Orthopedic IMC</span></span></td>
+              <td><span class="cell-label"><span class="zh">预计在华停留</span><span class="en">Est. Stay</span></span><span class="cell-val"><span class="zh">12–14 天</span><span class="en">12–14 Days</span></span></td>
+              <td><span class="cell-label"><span class="zh">医疗费估算（直付）</span><span class="en">Hospital Est.</span></span><span class="cell-val">RMB 75,000 – 95,000</span></td>
+              <td><span class="cell-label"><span class="zh">华桥全程管家费</span><span class="en">Concierge Fee</span></span><span class="cell-val"><span class="zh">按标准套餐（首诊费可抵扣）</span><span class="en">Standard Package (Triage Credited)</span></span></td>
             </tr>
             <tr>
               <td><strong><span class="zh">方案 B（零等待备选）</span><span class="en">Option B (VIP Backup)</span></strong></td>
-              <td><span class="zh">严选高端合资私立医院（名医多点执业）</span><span class="en">Vetted VIP Private Hospital</span></td>
-              <td><span class="zh">10–12 天</span><span class="en">10–12 Days</span></td>
-              <td>RMB 95,000 – 120,000</td>
-              <td><span class="zh">按标准套餐（首诊费可抵扣）</span><span class="en">Standard Package (Triage Credited)</span></td>
+              <td><span class="cell-label"><span class="zh">拟对接机构</span><span class="en">Hospital Tier</span></span><span class="cell-val"><span class="zh">严选高端合资私立医院（名医多点执业）</span><span class="en">Vetted VIP Private Hospital</span></span></td>
+              <td><span class="cell-label"><span class="zh">预计在华停留</span><span class="en">Est. Stay</span></span><span class="cell-val"><span class="zh">10–12 天</span><span class="en">10–12 Days</span></span></td>
+              <td><span class="cell-label"><span class="zh">医疗费估算（直付）</span><span class="en">Hospital Est.</span></span><span class="cell-val">RMB 95,000 – 120,000</span></td>
+              <td><span class="cell-label"><span class="zh">华桥全程管家费</span><span class="en">Concierge Fee</span></span><span class="cell-val"><span class="zh">按标准套餐（首诊费可抵扣）</span><span class="en">Standard Package (Triage Credited)</span></span></td>
             </tr>
           </tbody>
         </table>
