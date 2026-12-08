@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>华桥医管 · SinoBridge Care｜Clear Path to China Care</title>
+  <style>
+    :root {
+      --navy: #0F2338;
+      --navy-deep: #091624;
+      --navy-soft: #1B3654;
+      --ivory: #FAF8F4;
+      --surface: #FFFFFF;
+      --gold: #B8873D;
+      --gold-light: #E2C08D;
+      --gold-soft: #F5ECE0;
+      --teal: #1B6B6D;
+      --teal-soft: #E6F3F3;
+      --ink: #111827;
+      --muted: #526072;
+      --line: #E6E0D6;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .serif { font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+    /* Bilingual toggle */
+    [data-lang="en"] .zh { display: none !important; }
+    [data-lang="zh"] .en { display: none !important; }
+
+    /* Top Nav */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(15, 35, 56, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; color: #FFF; text-decoration: none; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 8px;
+      border: 1.5px solid var(--gold-light);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold-light); font-weight: 700; font-size: 16px;
+    }
+    .brand-name { font-size: 17px; font-weight: 700; letter-spacing: 0.5px; line-height: 1.15; }
+    .brand-sub { font-size: 11px; color: var(--gold-light); letter-spacing: 1px; }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a {
+      color: #CBD5E1; text-decoration: none; font-size: 13.5px; font-weight: 500;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: #FFF; }
+    .lang-switch {
+      display: inline-flex; background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16); border-radius: 999px; padding: 3px;
+    }
+    .lang-btn {
+      background: transparent; border: none; color: #CBD5E1;
+      font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--gold); color: #FFF; }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at 86% 18%, #1E4266 0%, #0F2338 56%, #091624 100%);
+      color: #FFF;
+      padding: 84px 0 76px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 44px; align-items: center; }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 12.5px; font-weight: 700; letter-spacing: 2px;
+      color: var(--gold-light); text-transform: uppercase;
+    }
+    .kicker::before { content: ""; width: 26px; height: 2px; background: var(--gold); }
+    .hero h1 {
+      font-size: 46px; line-height: 1.18; margin: 16px 0 14px; font-weight: 700; color: #FFF;
+    }
+    .hero-sub { font-size: 17px; color: #C2D0E0; max-width: 600px; margin: 0 0 28px; line-height: 1.7; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 28px; }
+    .btn-primary {
+      background: var(--gold); color: #FFF; border: none; border-radius: 8px;
+      padding: 13px 24px; font-size: 15px; font-weight: 600; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+    }
+    .btn-outline {
+      background: rgba(255,255,255,0.06); color: #FFF;
+      border: 1px solid rgba(255,255,255,0.28); border-radius: 8px;
+      padding: 13px 22px; font-size: 15px; font-weight: 500; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .trust-strip {
+      display: flex; flex-wrap: wrap; gap: 18px;
+      padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.14);
+      font-size: 13px; color: #B8C7D9;
+    }
+    .trust-strip span::before { content: "✓ "; color: var(--gold-light); font-weight: 700; }
+
+    .hero-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(226,192,141,0.3);
+      border-radius: 14px; padding: 26px;
+    }
+    .stat-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px;
+    }
+    .stat-box {
+      background: rgba(9,22,36,0.55); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px; padding: 14px;
+    }
+    .stat-num { font-size: 26px; font-weight: 800; color: var(--gold-light); line-height: 1.2; }
+    .stat-label { font-size: 12px; color: #B8C7D9; margin-top: 4px; }
+
+    /* Sections */
+    section.block { padding: 72px 0; }
+    section.block-alt { background: #FFFFFF; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .sec-head { margin-bottom: 36px; max-width: 720px; }
+    .sec-kicker { font-size: 12px; font-weight: 700; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; margin-bottom: 6px; }
+    .sec-title { font-size: 32px; font-weight: 700; color: var(--navy); margin: 0 0 10px; line-height: 1.25; }
+    .sec-desc { font-size: 15.5px; color: var(--muted); margin: 0; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 12px; padding: 24px;
+    }
+    .badge {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 600;
+    }
+    .badge-gold { background: var(--gold-soft); color: #8A6020; }
+    .badge-teal { background: var(--teal-soft); color: var(--teal); }
+    .badge-navy { background: var(--navy); color: #FFF; }
+
+    /* Sample Report Card */
+    .report-mock {
+      background: #FFF; border: 1.5px solid #D9D0C1; border-radius: 14px;
+      padding: 28px 32px; box-shadow: 0 14px 36px rgba(15,35,56,0.06);
+    }
+    .report-top {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      border-bottom: 2px solid var(--navy); padding-bottom: 14px; margin-bottom: 18px;
+    }
+    .report-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 14px 0; }
+    .report-table th, .report-table td {
+      border: 1px solid var(--line); padding: 10px 12px; text-align: left;
+    }
+    .report-table th { background: var(--ivory); color: var(--navy); font-weight: 700; }
+
+    /* Contact Box */
+    .contact-band {
+      background: linear-gradient(135deg, #0F2338 0%, #173350 100%);
+      color: #FFF; border-radius: 16px; padding: 44px;
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: center;
+    }
+    .qr-placeholder {
+      background: rgba(255,255,255,0.08); border: 1.5px dashed rgba(226,192,141,0.55);
+      border-radius: 12px; padding: 22px; text-align: center;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy-deep); color: #94A3B8; padding: 40px 0; font-size: 12.5px;
+    }
+    .disclaimer {
+      border-top: 1px solid rgba(255,255,255,0.1); padding-top: 18px; margin-top: 18px;
+      line-height: 1.7; color: #8A9BB0;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .grid-2, .grid-3, .grid-5, .contact-band { grid-template-columns: 1fr; }
+      .nav-links a { display: none; }
+      .hero h1 { font-size: 34px; }
+    }
+    @media print {
+      .nav { position: static; }
+      .lang-switch { display: none; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    }
+  </style>
+</head>
+<body data-lang="zh">
+
+  <!-- NAVIGATION -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <div class="brand-mark serif">桥</div>
+        <div>
+          <div class="brand-name">华桥医管 · SinoBridge Care</div>
+          <div class="brand-sub">CLEAR PATH TO CHINA CARE</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#why"><span class="zh">为什么来华</span><span class="en">Why China</span></a>
+        <a href="#specialties"><span class="zh">严选科室</span><span class="en">Specialties</span></a>
+        <a href="#sample"><span class="zh">评估书样板</span><span class="en">Triage Sample</span></a>
+        <a href="#process"><span class="zh">五步流程</span><span class="en">Process</span></a>
+        <a href="#contact"><span class="zh">预约初筛</span><span class="en">Contact</span></a>
+        <div class="lang-switch" aria-label="Language Switch">
+          <button class="lang-btn active" id="btn-zh" onclick="setLang('zh')">中文</button>
+          <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="kicker">
+          <span class="zh">CLEAR PATH TO CHINA CARE · 跨境高端医疗导诊与管家</span>
+          <span class="en">CLEAR PATH TO CHINA CARE · EXECUTIVE MEDICAL CONCIERGE</span>
+        </div>
+        <h1 class="serif">
+          <span class="zh">直连中国顶级三甲国际部<br/>走一条明明白白的就医之路</span>
+          <span class="en">Your Clear Path to China's<br/>Top Medical Specialists</span>
+        </h1>
+        <p class="hero-sub">
+          <span class="zh">告别海外 9–12 个月漫长排队与信息黑箱。华桥医管联合中国退休医疗泰斗与多学科权威顾问，为您提供<strong>脱敏病历可行性评估、三甲国际部正规预约、医护级全程陪诊与英文出院回译</strong>。</span>
+          <span class="en">Skip 9–12 month overseas waitlists with complete transparency. SinoBridge Care connects international patients to China's premier Grade-A tertiary International Medical Centers (IMC) — with senior specialist triage, medical-grade bilingual escorts, and English discharge records.</span>
+        </p>
+        <div class="cta-row">
+          <a href="#contact" class="btn-primary">
+            <span class="zh">预约 30 分钟内私域初筛 →</span>
+            <span class="en">Request Private Intake Triage →</span>
+          </a>
+          <a href="#sample" class="btn-outline">
+            <span class="zh">查看《一页纸评估书》样板</span>
+            <span class="en">View Sample Triage Report</span>
+          </a>
+        </div>
+        <div class="trust-strip">
+          <span><span class="zh">医疗费 100% 医院窗口直付（零经手）</span><span class="en">100% Hospital Fees Paid Directly at IMC</span></span>
+          <span><span class="zh">官网零病历存储（防隐私泄露）</span><span class="en">Zero Online Medical Record Storage</span></span>
+          <span><span class="zh">非急重症才接诊 · 敢实话劝退</span><span class="en">Elective Cases Only · Honest Triage</span></span>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div style="font-size:12px;letter-spacing:1.8px;color:var(--gold-light);font-weight:700;">
+          <span class="zh">核心价值一眼看清</span>
+          <span class="en">AT A GLANCE</span>
+        </div>
+        <div style="font-size:19px;font-weight:700;margin-top:6px;">
+          <span class="zh">同等顶级主刀，效率提升 50 倍</span>
+          <span class="en">World-Class Specialists, Without the Wait</span>
+        </div>
+        <div class="stat-row">
+          <div class="stat-box">
+            <div class="stat-num"><span class="zh">3–5 天</span><span class="en">3–5 Days</span></div>
+            <div class="stat-label"><span class="zh">三甲国际部面诊入院</span><span class="en">Days to IMC Consultation</span></div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">~50%</div>
+            <div class="stat-label"><span class="zh">对比海外私立自费节省</span><span class="en">Est. Total Cost Savings</span></div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">48–72h</div>
+            <div class="stat-label"><span class="zh">双语一页纸评估交付</span><span class="en">Bilingual Triage Turnaround</span></div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num"><span class="zh">0 元</span><span class="en">$0</span></div>
+            <div class="stat-label"><span class="zh">平台经手医院医疗费</span><span class="en">Hospital Fee Markup</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHINA COMPARISON -->
+  <section id="why" class="block">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">01 · WHY SINOBRIDGE CARE</div>
+        <h2 class="sec-title serif">
+          <span class="zh">时间与成本对比：为什么越来越多海外家庭选择回国严选就医？</span>
+          <span class="en">Wait Time &amp; Total Cost: Overseas vs. China Top IMC</span>
+        </h2>
+        <p class="sec-desc">
+          <span class="zh">以典型择期大手术（如单侧膝关节置换 / 复杂脊柱微创）为例，对比欧美加澳与北京/上海顶级三甲国际医疗部（数据为行业参考区间，实际以医院结算为准）。</span>
+          <span class="en">Illustrative comparison for an elective major procedure (e.g., total knee arthroplasty / minimally invasive spine surgery). Actual hospital bills are settled directly with the treating hospital.</span>
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge badge-teal"><span class="zh">等待手术周期对比</span><span class="en">Surgery Wait Time</span></span>
+          <svg viewBox="0 0 480 155" width="100%" style="margin-top:16px;">
+            <text x="0" y="24" font-size="13" fill="#526072">欧美加澳公立排队 / Public Waitlist</text>
+            <rect x="0" y="34" width="380" height="24" rx="5" fill="#CBD5E1"/>
+            <text x="390" y="51" font-size="14" font-weight="700" fill="#475569">9–12 个月</text>
+
+            <text x="0" y="94" font-size="13" font-weight="700" fill="#0F2338">中国顶级三甲国际部 (IMC)</text>
+            <rect x="0" y="104" width="34" height="24" rx="5" fill="#1B6B6D"/>
+            <text x="44" y="121" font-size="14" font-weight="800" fill="#1B6B6D">3–5 个工作日面诊入院</text>
+          </svg>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-gold"><span class="zh">综合花费透明拆解（人民币参考）</span><span class="en">Transparent Cost Breakdown (RMB Est.)</span></span>
+          <svg viewBox="0 0 480 155" width="100%" style="margin-top:16px;">
+            <text x="0" y="24" font-size="13" fill="#526072">海外私立自费总额 / Overseas Self-Pay</text>
+            <rect x="0" y="34" width="380" height="24" rx="5" fill="#94A3B8"/>
+            <text x="390" y="51" font-size="14" font-weight="700" fill="#334155">24 万+</text>
+
+            <text x="0" y="94" font-size="13" font-weight="700" fill="#0F2338">来华严选总支出（含医疗直付 + 管家 + 机酒）</text>
+            <rect x="0" y="104" width="128" height="24" rx="4" fill="#0F2338"/>
+            <rect x="131" y="104" width="52" height="24" rx="4" fill="#B8873D"/>
+            <rect x="186" y="104" width="32" height="24" rx="4" fill="#1B6B6D"/>
+            <text x="228" y="121" font-size="14" font-weight="800" fill="#0F2338">约 11–13 万（省一半）</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 LAUNCH SPECIALTIES -->
+  <section id="specialties" class="block block-alt">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">02 · CURATED SPECIALTIES</div>
+        <h2 class="sec-title serif">
+          <span class="zh">首批严选三大核心方向（择期非急诊 · 通道现成）</span>
+          <span class="en">Three Flagship Elective Pathways</span>
+        </h2>
+        <p class="sec-desc">
+          <span class="zh">我们只做适合跨国出行、国内外时间差与性价比最显著的择期医疗，并提供“三甲国际部主通道 + 严选高端私立病房备选”双保险方案。（注：以下科室为首期样板配置，最终医院与名录以签约顾问确认单为准）</span>
+          <span class="en">We focus strictly on elective, travel-safe conditions where China's top centers deliver unmatched clinical volume, speed, and value — backed by vetted IMC wards and VIP private backup facilities.</span>
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge badge-navy">01 · <span class="zh">骨科与运动医学</span><span class="en">Orthopedics &amp; Spine</span></span>
+          <h3 style="margin:14px 0 8px;color:var(--navy);font-size:19px;">
+            <span class="zh">关节置换 / 复杂脊柱微创</span>
+            <span class="en">Joint Replacement &amp; Minimally Invasive Spine</span>
+          </h3>
+          <p style="font-size:14px;color:var(--muted);margin:0;">
+            <span class="zh">对接北京/上海顶级骨科中心国际医疗部，海外常需排队 9–14 个月，来华 7–14 天即可完成术前检查、主刀手术与早期康复指导。</span>
+            <span class="en">Direct IMC access to top orthopedic surgical teams. Complete imaging, surgery, and early rehab in 7–14 days instead of waiting a year abroad.</span>
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-gold">02 · <span class="zh">肿瘤权威二诊与微创</span><span class="en">Oncology Second Opinion</span></span>
+          <h3 style="margin:14px 0 8px;color:var(--navy);font-size:19px;">
+            <span class="zh">多学科方案核验 / 早期精准手术</span>
+            <span class="en">MDT Review &amp; Early-Stage Precision Surgery</span>
+          </h3>
+          <p style="font-size:14px;color:var(--muted);margin:0;">
+            <span class="zh">通过脱敏原始病理与 DICOM 断层影像，由权威专家团队先出中文核心路径判断，明确“值不值得飞回国”，避免盲目奔波。</span>
+            <span class="en">De-identified pathology and raw DICOM review before you book a flight — clarifying whether traveling to China offers a genuine clinical advantage.</span>
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-teal">03 · <span class="zh">心脑精密早筛与介入</span><span class="en">Cardio &amp; Executive Screening</span></span>
+          <h3 style="margin:14px 0 8px;color:var(--navy);font-size:19px;">
+            <span class="zh">一站式深度体检 / 择期微创介入</span>
+            <span class="en">Comprehensive Screening &amp; Elective Intervention</span>
+          </h3>
+          <p style="font-size:14px;color:var(--muted);margin:0;">
+            <span class="zh">2–3 天完成海外需跑数月的多科深度影像与心血管排查，附带中英文双语完整报告，方便回国后无缝衔接家庭医生。</span>
+            <span class="en">Complete multi-modality imaging and specialist review in 2–3 days with full bilingual clinical reports ready for your home GP.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAMPLE ONE-PAGE TRIAGE REPORT -->
+  <section id="sample" class="block">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">03 · TRANSPARENCY IN ACTION</div>
+        <h2 class="sec-title serif">
+          <span class="zh">付费首诊评估交付样板：《一页纸赴华就医可行性评估书》</span>
+          <span class="en">Sample Deliverable: One-Page China Medical Feasibility Report</span>
+        </h2>
+        <p class="sec-desc">
+          <span class="zh">在您买机票之前，先用一份明明白白的书面报告看清“能不能来、去哪家、花多少、住几天”。如评估后不建议来华，我们会如实劝退。</span>
+          <span class="en">Before booking a flight, receive a crystal-clear bilingual report covering clinical suitability, recommended IMC pathways, transparent budget ranges, and honest advice if staying local is better.</span>
+        </p>
+      </div>
+
+      <div class="report-mock">
+        <div class="report-top">
+          <div>
+            <div style="font-size:12px;color:var(--gold);font-weight:700;letter-spacing:1.5px;">SAMPLE REPORT · DE-IDENTIFIED CASE #SB-2026-001</div>
+            <div class="serif" style="font-size:22px;font-weight:700;color:var(--navy);margin-top:4px;">
+              <span class="zh">华桥医管 · 一页纸赴华就医可行性与路径评估书（脱敏样板）</span>
+              <span class="en">SinoBridge Care · China Medical Feasibility &amp; Triage Pathway (Sample)</span>
+            </div>
+          </div>
+          <span class="badge badge-teal"><span class="zh">结论：适合赴华择期就医</span><span class="en">Verdict: Suitable for Elective Travel</span></span>
+        </div>
+
+        <div style="font-size:14px;color:var(--ink);margin-bottom:14px;">
+          <strong><span class="zh">脱敏病史摘要：</span><span class="en">De-Identified Summary:</span></strong>
+          <span class="zh">62 岁，右膝重度骨关节炎（KL IV 级），当地公立手术排期 11 个月。无近期心梗/卒中史，停用抗凝药窗口可控，符合跨国长途飞行及三甲国际部择期手术条件。</span>
+          <span class="en">62 y/o, severe right knee osteoarthritis (KL Grade IV), 11-month public waitlist locally. Medically stable for long-haul flight; eligible for elective IMC orthopedic consultation.</span>
+        </div>
+
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th><span class="zh">推荐路径</span><span class="en">Pathway</span></th>
+              <th><span class="zh">拟对接机构类型</span><span class="en">Hospital Tier</span></th>
+              <th><span class="zh">预计在华停留</span><span class="en">Est. Stay</span></th>
+              <th><span class="zh">医院医疗费估算（直付医院）</span><span class="en">Hospital Est. (Direct Pay)</span></th>
+              <th><span class="zh">华桥全程管家费</span><span class="en">Concierge Fee</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><span class="zh">方案 A（首选）</span><span class="en">Option A (Primary)</span></strong></td>
+              <td><span class="zh">北京顶级骨科三甲国际医疗部 (IMC)</span><span class="en">Top Beijing Grade-A Orthopedic IMC</span></td>
+              <td><span class="zh">12–14 天</span><span class="en">12–14 Days</span></td>
+              <td>RMB 75,000 – 95,000</td>
+              <td><span class="zh">按标准套餐（首诊费可抵扣）</span><span class="en">Standard Package (Triage Credited)</span></td>
+            </tr>
+            <tr>
+              <td><strong><span class="zh">方案 B（零等待备选）</span><span class="en">Option B (VIP Backup)</span></strong></td>
+              <td><span class="zh">严选高端合资私立医院（名医多点执业）</span><span class="en">Vetted VIP Private Hospital</span></td>
+              <td><span class="zh">10–12 天</span><span class="en">10–12 Days</span></td>
+              <td>RMB 95,000 – 120,000</td>
+              <td><span class="zh">按标准套餐（首诊费可抵扣）</span><span class="en">Standard Package (Triage Credited)</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="font-size:12.5px;color:var(--muted);background:var(--ivory);padding:10px 14px;border-radius:8px;">
+          <span class="zh">※ 免责提示：本评估书仅为跨境就医路径咨询参考，不构成正式临床诊断或医疗处方；最终诊疗方案以中国接诊医院主诊医师面诊复查为准。</span>
+          <span class="en">※ Disclaimer: This report is for cross-border healthcare navigation only and does not constitute a medical diagnosis or prescription. Final clinical decisions rest solely with the treating hospital physician in China.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5-STEP PROCESS -->
+  <section id="process" class="block block-alt">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">04 · HOW IT WORKS</div>
+        <h2 class="sec-title serif">
+          <span class="zh">五步阳光透明流程：每一步都明码标价、有据可查</span>
+          <span class="en">Five Clear Steps from Intake to Home Recovery</span>
+        </h2>
+      </div>
+
+      <div class="grid-5">
+        <div class="card" style="padding:18px;">
+          <div style="font-size:22px;font-weight:800;color:var(--gold);">01</div>
+          <div style="font-weight:700;color:var(--navy);margin:6px 0;"><span class="zh">私域初筛</span><span class="en">Private Intake</span></div>
+          <div style="font-size:13px;color:var(--muted);"><span class="zh">30 分钟内响应，确认非急重症与出行窗口，讲清两段式收费。</span><span class="en">30-min response confirming travel safety and transparent two-stage pricing.</span></div>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="font-size:22px;font-weight:800;color:var(--gold);">02</div>
+          <div style="font-weight:700;color:var(--navy);margin:6px 0;"><span class="zh">脱敏评估</span><span class="en">Feasibility Triage</span></div>
+          <div style="font-size:13px;color:var(--muted);"><span class="zh">签署知情同意书，48–72h 交付双语《一页纸评估书》并语音答疑。</span><span class="en">Signed consent, local de-identification, bilingual report in 48–72 hours.</span></div>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="font-size:22px;font-weight:800;color:var(--gold);">03</div>
+          <div style="font-weight:700;color:var(--navy);margin:6px 0;"><span class="zh">锁档行前</span><span class="en">Booking &amp; Prep</span></div>
+          <div style="font-size:13px;color:var(--muted);"><span class="zh">签管家协议、锁国际部档期、核验停药与海外银行刷卡报备。</span><span class="en">Service agreement, IMC slot booking, medication &amp; bank travel-notice prep.</span></div>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="font-size:22px;font-weight:800;color:var(--teal);">04</div>
+          <div style="font-weight:700;color:var(--navy);margin:6px 0;"><span class="zh">抵华陪诊</span><span class="en">In-China Concierge</span></div>
+          <div style="font-size:13px;color:var(--muted);"><span class="zh">专车接机、医护级陪诊翻译、窗口直刷医疗费、每晚家属简报。</span><span class="en">Airport pickup, medical-grade escort, direct hospital billing, nightly updates.</span></div>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="font-size:22px;font-weight:800;color:var(--teal);">05</div>
+          <div style="font-weight:700;color:var(--navy);margin:6px 0;"><span class="zh">英文回译</span><span class="en">English Follow-Up</span></div>
+          <div style="font-size:13px;color:var(--muted);"><span class="zh">协助商保理赔签字，48h 交英文出院小结（含国际通用药名 INN）。</span><span class="en">Insurance claim form sign-off and clinical English discharge summary in 48h.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="block">
+    <div class="container">
+      <div class="contact-band">
+        <div>
+          <div class="kicker"><span class="zh">PRIVATE CONSULTATION</span><span class="en">PRIVATE CONSULTATION</span></div>
+          <h2 class="serif" style="font-size:32px;margin:12px 0 14px;color:#FFF;">
+            <span class="zh">开启您的透明就医路径咨询</span>
+            <span class="en">Start Your Clear Path Consultation</span>
+          </h2>
+          <p style="color:#C2D0E0;font-size:15px;margin:0 0 20px;">
+            <span class="zh">为严格保护您的医疗隐私，本网站<strong>不开放任何在线病历上传通道</strong>。请添加官方企业微信或 WhatsApp Business，由专属顾问一对一核实需求并在签署《知情同意书》后接收加密资料。</span>
+            <span class="en">To protect your privacy, this website stores <strong>zero medical records</strong>. Please connect via Enterprise WeChat or WhatsApp Business for private intake before sharing any documents.</span>
+          </p>
+          <div style="font-size:13.5px;color:var(--gold-light);font-weight:600;">
+            TikTok / YouTube / Xiaohongshu: @sinobridge.care · Email: concierge@sinobridgecare.com<span class="zh">（待绑定）</span><span class="en"> (Pending)</span>
+          </div>
+        </div>
+
+        <div class="qr-placeholder">
+          <div style="font-size:14px;font-weight:700;color:var(--gold-light);margin-bottom:8px;">
+            <span class="zh">官方企业微信 / WhatsApp 二维码占位区</span>
+            <span class="en">WeChat Work / WhatsApp QR Placeholder</span>
+          </div>
+          <div style="width:140px;height:140px;margin:12px auto;background:rgba(255,255,255,0.12);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#CBD5E1;font-size:12px;">
+            <span class="zh">[ 待替换为正式二维码 ]</span><span class="en">[ Official QR Code Coming Soon ]</span>
+          </div>
+          <div style="font-size:12px;color:#B8C7D9;">
+            <span class="zh">工作日 &amp; 周末 08:00–22:00 (GMT+8) · 30 分钟内首响</span>
+            <span class="en">Daily 08:00–22:00 (GMT+8) · 30-Min First Response</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:#E2E8F0;font-weight:600;">
+        <span>华桥医管 · SinoBridge Care｜Clear Path to China Care</span>
+        <span>© 2026 SinoBridge Care. All Rights Reserved.</span>
+      </div>
+      <div class="disclaimer">
+        <span class="zh">合规与免责声明：华桥医管（SinoBridge Care）为跨境健康管理与就医礼宾咨询机构，<strong>非医疗机构</strong>，不开展任何临床诊断、处方开具、手术实施或医疗费用代收代付业务。所有临床诊疗行为、收费票据及医疗责任均由中国境内具备合法资质的接诊医院（如公立三甲医院国际医疗部或合规私立医疗机构）独立承担。急危重症患者请立即就近拨打当地急救电话。</span>
+        <span class="en">Compliance &amp; Legal Notice: SinoBridge Care is a cross-border healthcare navigation and medical concierge agency, NOT a licensed medical institution. We do not provide medical diagnoses, prescriptions, clinical treatments, or handle hospital billing funds. All clinical care and medical liability rest solely with the licensed treating hospital in China. For medical emergencies, call local emergency services immediately.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      document.body.setAttribute('data-lang', lang);
+      document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    }
+  </script>
+</body>
+</html>
